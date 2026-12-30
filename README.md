@@ -1,3 +1,5 @@
+<p align="center"><img src=".github/banner.svg" width="100%" alt="CrossFlow: See every vehicle, then decide who gets green" /></p>
+
 <div align="center">
 
 # CrossFlow
