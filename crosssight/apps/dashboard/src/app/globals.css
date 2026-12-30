@@ -3,6 +3,8 @@
 @tailwind utilities;
 
 :root {
+  --font-sans: "IBM Plex Sans Variable";
+  --font-mono: "JetBrains Mono Variable";
   --surface: 222 47% 7%;
   --surface-raised: 217 33% 11%;
   --surface-overlay: 215 28% 14%;

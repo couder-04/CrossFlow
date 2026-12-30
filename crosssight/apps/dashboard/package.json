@@ -17,6 +17,8 @@
     "@deck.gl/mapbox": "9.0.38",
     "@deck.gl/mesh-layers": "9.0.38",
     "@deck.gl/react": "9.0.38",
+    "@fontsource-variable/ibm-plex-sans": "^6.0.1",
+    "@fontsource-variable/jetbrains-mono": "^6.0.1",
     "clsx": "2.1.1",
     "cmdk": "^1.1.1",
     "date-fns": "4.1.0",

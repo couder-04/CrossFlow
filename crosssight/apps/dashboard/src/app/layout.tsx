@@ -1,18 +1,7 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
+import "@fontsource-variable/ibm-plex-sans/wght.css";
+import "@fontsource-variable/jetbrains-mono/wght.css";
 import "./globals.css";
-
-const sans = IBM_Plex_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-sans",
-});
-
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-mono",
-});
 
 export const metadata: Metadata = {
   title: "ANPR Control Room",
@@ -22,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable}`} data-density="comfortable" suppressHydrationWarning>
+    <html lang="en" data-density="comfortable" suppressHydrationWarning>
       <body>
         <script
           dangerouslySetInnerHTML={{
