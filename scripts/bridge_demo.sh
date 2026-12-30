@@ -25,7 +25,8 @@ cd "$SCRATCH/xtraflow"
   --out data/observed_counts.csv \
   --mix-out results/observed_mix.json
 
-"$PY" -m experiments.calibrate_demand --smoke
+# A smoke run sees about 17 vehicles per approach, so GEH would measure random arrivals.
+"$PY" -m experiments.calibrate_demand --scenarios balanced --n-seeds 1
 
 "$PY" - <<'EOF'
 import json

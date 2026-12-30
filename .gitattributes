@@ -8,3 +8,17 @@
 *.pdf filter=lfs diff=lfs merge=lfs -text
 *.onnx filter=lfs diff=lfs merge=lfs -text
 *.pt filter=lfs diff=lfs merge=lfs -text
+
+# Committed before LFS was set up. Without these lines git reports them as modified on every checkout.
+crosssight/docs/CrossSight_SIH2026_Idea_PPT.pptx -filter -diff -merge -text
+xtraflow/results/deck.pptx -filter -diff -merge -text
+xtraflow/results/demo/demo.gif -filter -diff -merge -text
+xtraflow/results/demo/demo.mp4 -filter -diff -merge -text
+xtraflow/results/demo/synthetic_traffic_smoke.mp4 -filter -diff -merge -text
+xtraflow/results/demo/yolo/overlay_E.mp4 -filter -diff -merge -text
+xtraflow/results/demo/yolo/overlay_N.mp4 -filter -diff -merge -text
+xtraflow/results/demo/yolo/overlay_S.mp4 -filter -diff -merge -text
+xtraflow/results/demo/yolo/overlay_W.mp4 -filter -diff -merge -text
+xtraflow/results/demo/yolo/yolo_mosaic.mp4 -filter -diff -merge -text
+xtraflow/results/demo/yolo/yolo_story.gif -filter -diff -merge -text
+xtraflow/results/demo/yolo/yolo_story.mp4 -filter -diff -merge -text

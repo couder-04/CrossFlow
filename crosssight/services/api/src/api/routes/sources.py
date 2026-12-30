@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Literal
+from typing import Any, Literal
 
 from fastapi import APIRouter, HTTPException, status
 from geoalchemy2 import WKTElement
@@ -31,7 +31,7 @@ class SourceModeBody(BaseModel):
     mode: Literal["sim", "video"]
 
 
-async def _upsert_video_cameras(session: SessionDep, records: list[dict[str, object]]) -> None:
+async def _upsert_video_cameras(session: SessionDep, records: list[dict[str, Any]]) -> None:
     for rec in records:
         camera_id = str(rec["id"])
         geom = WKTElement(f"POINT({rec['lng']} {rec['lat']})", srid=4326)

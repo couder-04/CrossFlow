@@ -6,7 +6,7 @@ scaled and GEH is computed from simulated detector counts.
 """
 from __future__ import annotations
 
-from typing import Dict
+from typing import Dict, List, Optional
 
 import numpy as np
 import pandas as pd
@@ -29,14 +29,14 @@ def _dos(flow_veh_h: float, green_s: float, cycle_s: float) -> float:
     return (flow_veh_h / _sat_flow_veh_h()) / (green_s / cycle_s)
 
 
-def main(smoke: bool = False) -> None:
+def main(smoke: bool = False, scenarios: Optional[List[str]] = None, n_seeds: int = 5) -> None:
     cfg = load_config()
     ensure_dirs()
     from sim.run_sim import run_one
 
     val = seed_range(cfg["seed_protocol"]["validation"])
-    seeds = val[:1] if smoke else val[:5]
-    scenarios = ["balanced"] if smoke else list(SCENARIOS)
+    seeds = val[:1] if smoke else val[:n_seeds]
+    scenarios = ["balanced"] if smoke else (scenarios or list(SCENARIOS))
     # Calibration runs before the green search. A smoke plan only covers one
     # scenario, so it must not be treated as the tuned baseline.
     controller = "fixed"
@@ -132,5 +132,7 @@ if __name__ == "__main__":
     import argparse
     p = argparse.ArgumentParser()
     p.add_argument("--smoke", action="store_true")
+    p.add_argument("--scenarios", nargs="+", choices=list(SCENARIOS), help="default: all")
+    p.add_argument("--n-seeds", type=int, default=5)
     args = p.parse_args()
-    main(smoke=args.smoke)
+    main(smoke=args.smoke, scenarios=args.scenarios, n_seeds=args.n_seeds)

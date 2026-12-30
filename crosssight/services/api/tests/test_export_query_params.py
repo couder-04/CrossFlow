@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import UTC, datetime
 from types import SimpleNamespace
+from typing import Any, cast
 
 from api.auth import Role, UserContext
 from api.routes.platform import dwell, investigation
@@ -42,7 +43,7 @@ async def test_investigation_direct_call_sends_int_limit() -> None:
     ch = _ClickHouse()
     start = datetime(2026, 9, 30, tzinfo=UTC)
     end = datetime(2026, 9, 30, 1, tzinfo=UTC)
-    await investigation(ch, _Session(), _actor(), "MH01AB1234", None, start, end)  # type: ignore[arg-type]
+    await investigation(ch, cast(Any, _Session()), _actor(), "MH01AB1234", None, start, end)  # type: ignore[arg-type]
     limit = ch.calls[0]["parameters"]["limit"]
     assert isinstance(limit, int)
     assert limit == 500
@@ -56,7 +57,7 @@ async def test_dwell_direct_call_sends_int_limit() -> None:
         stopped_incident_s=180,
         stopped_gap_s=90,
     )
-    await dwell(ch, settings, _actor(), None, None, None)  # type: ignore[arg-type]
+    await dwell(ch, cast(Any, settings), _actor(), None, None, None)  # type: ignore[arg-type]
     limit = ch.calls[0]["parameters"]["limit"]
     assert isinstance(limit, int)
     assert limit == 500
